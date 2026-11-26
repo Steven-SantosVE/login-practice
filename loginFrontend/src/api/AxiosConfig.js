@@ -12,7 +12,7 @@ api.interceptors.request.use(
       config.headers['Authorization'] = `Bearer ${token}`;
       // console.log(token)
     }
-    console.log('HEADERS:', config.headers);
+    // console.log('HEADERS:', config.headers);
     return config
     },
     (error) =>{

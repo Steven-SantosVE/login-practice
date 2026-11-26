@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as _authenticatedRouteRouteImport } from './routes/__authenticated/route'
 import { Route as _guestRouteRouteImport } from './routes/__guest/route'
 import { Route as _authenticatedIndexRouteImport } from './routes/__authenticated/index'
+import { Route as _authenticatedNotesRouteImport } from './routes/__authenticated/notes'
 import { Route as _guestLoginRouteImport } from './routes/__guest/login'
 import { Route as _guestRegisterRouteImport } from './routes/__guest/register'
 
@@ -28,6 +29,11 @@ const _authenticatedIndexRoute = _authenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => _authenticatedRouteRoute,
 } as any)
+const _authenticatedNotesRoute = _authenticatedNotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => _authenticatedRouteRoute,
+} as any)
 const _guestLoginRoute = _guestLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -41,11 +47,13 @@ const _guestRegisterRoute = _guestRegisterRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof _authenticatedIndexRoute
+  '/notes': typeof _authenticatedNotesRoute
   '/login': typeof _guestLoginRoute
   '/register': typeof _guestRegisterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof _authenticatedIndexRoute
+  '/notes': typeof _authenticatedNotesRoute
   '/login': typeof _guestLoginRoute
   '/register': typeof _guestRegisterRoute
 }
@@ -53,19 +61,21 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/__authenticated': typeof _authenticatedRouteRouteWithChildren
   '/__guest': typeof _guestRouteRouteWithChildren
+  '/__authenticated/notes': typeof _authenticatedNotesRoute
   '/__guest/login': typeof _guestLoginRoute
   '/__guest/register': typeof _guestRegisterRoute
   '/__authenticated/': typeof _authenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register'
+  fullPaths: '/' | '/notes' | '/login' | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register'
+  to: '/' | '/notes' | '/login' | '/register'
   id:
     | '__root__'
     | '/__authenticated'
     | '/__guest'
+    | '/__authenticated/notes'
     | '/__guest/login'
     | '/__guest/register'
     | '/__authenticated/'
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedIndexRouteImport
       parentRoute: typeof _authenticatedRouteRoute
     }
+    '/__authenticated/notes': {
+      id: '/__authenticated/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof _authenticatedNotesRouteImport
+      parentRoute: typeof _authenticatedRouteRoute
+    }
     '/__guest/login': {
       id: '/__guest/login'
       path: '/login'
@@ -117,10 +134,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface _authenticatedRouteRouteChildren {
+  _authenticatedNotesRoute: typeof _authenticatedNotesRoute
   _authenticatedIndexRoute: typeof _authenticatedIndexRoute
 }
 
 const _authenticatedRouteRouteChildren: _authenticatedRouteRouteChildren = {
+  _authenticatedNotesRoute: _authenticatedNotesRoute,
   _authenticatedIndexRoute: _authenticatedIndexRoute,
 }
 
